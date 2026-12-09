@@ -1,8 +1,45 @@
+import Image from "next/image";
 import SectionTitle from "./SectionTitle";
 import { partners } from "@/data/partners";
 
+type Partner = (typeof partners)[number];
+
+// Setiap baris diulang supaya marquee tetap tersambung saat bergerak.
+function Lane({ items, duration, reverse }: { items: Partner[]; duration: number; reverse?: boolean }) {
+  const set = [...items, ...items];
+  return (
+    <div className="marquee-pause overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+      <div
+        className={`marquee-track items-center py-3 ${reverse ? "marquee-reverse" : ""}`}
+        style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}
+      >
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex shrink-0 items-center gap-4 pr-4 sm:gap-5 sm:pr-5" aria-hidden={copy === 1}>
+            {set.map((partner, i) => (
+              <div
+                key={`${partner.id}-${i}`}
+                className="flex h-20 w-36 shrink-0 items-center justify-center px-1 opacity-85 transition-opacity duration-200 hover:opacity-100 sm:w-44"
+              >
+                <Image
+                  src={partner.logo_url}
+                  alt={`Logo ${partner.name}`}
+                  width={208}
+                  height={72}
+                  loading="lazy"
+                  className="max-h-16 max-w-full w-auto object-contain"
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function TrustedCompanies() {
-  const activePartners = partners.filter((p) => p.is_active).slice(0, 12);
+  const active = partners.filter((p) => p.is_active);
+  const half = Math.ceil(active.length / 2);
 
   return (
     <section className="bg-gray-50 dark:bg-slate-900 py-20 border-t border-gray-100 dark:border-slate-800/60">
@@ -13,18 +50,10 @@ export default function TrustedCompanies() {
           highlight="Perusahaan Terkemuka"
           subtitle="Alumni HALTEV kini berkarir di perusahaan teknologi dan korporasi terkemuka di Indonesia dan Asia Tenggara."
         />
-
-        <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4">
-          {activePartners.map((partner) => (
-            <div
-              key={partner.id}
-              className="flex items-center justify-center h-16 rounded-xl bg-white dark:bg-slate-800/60 border border-gray-200 dark:border-slate-700/50 hover:border-cyan-300 dark:hover:border-cyan-500/30 hover:shadow-sm transition-all duration-200 px-3 group"
-            >
-              <span className="text-gray-500 dark:text-gray-400 text-sm font-semibold text-center leading-tight group-hover:text-gray-700 dark:group-hover:text-gray-300 transition-colors">
-                {partner.name}
-              </span>
-            </div>
-          ))}
+        {/* Dua lajur berjalan sendiri-sendiri: arah dan kecepatan berbeda */}
+        <div className="space-y-2">
+          <Lane items={active.slice(0, half)} duration={58} />
+          <Lane items={active.slice(half)} duration={64} reverse />
         </div>
       </div>
     </section>

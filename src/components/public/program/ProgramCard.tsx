@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Clock, BarChart2, Users } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Clock, BarChart2 } from "lucide-react";
 import {
   Program,
   PROGRAM_TYPE_LABEL,
@@ -7,7 +8,6 @@ import {
   AUDIENCE_LABEL,
 } from "@/types";
 import { getCategoryById } from "@/data/categories";
-import { getSchedulesByProgramId, getProgramStatus, ProgramStatus } from "@/data/schedules";
 
 const typeBadgeClass: Record<Program["type"], string> = {
   bootcamp:
@@ -24,29 +24,6 @@ const levelColorClass: Record<Program["level"], string> = {
   beginner: "text-green-600 dark:text-green-400",
   intermediate: "text-yellow-600 dark:text-yellow-400",
   advanced: "text-orange-600 dark:text-orange-400",
-};
-
-const statusConfig: Record<ProgramStatus, { label: string; className: string; dot: string }> = {
-  open: {
-    label: "Buka Pendaftaran",
-    className: "bg-green-500/90 text-white",
-    dot: "bg-green-300",
-  },
-  running: {
-    label: "Sedang Berjalan",
-    className: "bg-blue-500/90 text-white",
-    dot: "bg-blue-300",
-  },
-  full: {
-    label: "Kelas Penuh",
-    className: "bg-orange-500/90 text-white",
-    dot: "bg-orange-300",
-  },
-  closed: {
-    label: "Ditutup",
-    className: "bg-gray-500/80 text-white",
-    dot: "bg-gray-300",
-  },
 };
 
 const categoryGradient: Record<string, string> = {
@@ -77,23 +54,21 @@ export default function ProgramCard({ program }: { program: Program }) {
   const category = getCategoryById(program.category_id);
   const gradient =
     categoryGradient[program.category_id] ?? "from-blue-600 to-cyan-500";
-  const durationLabel =
+  const durationLabel = program.duration_label ?? program.price_options?.[0]?.sessions ?? (
     program.type === "bootcamp"
       ? `${program.duration_weeks / 4} Bulan`
       : program.type === "intensive"
         ? "24 Sesi"
-        : "16 Sesi";
+        : "16 Sesi");
 
-  const programSchedules = getSchedulesByProgramId(program.id);
-  const openSchedule = programSchedules.find((s) => s.is_open);
-  const status = getProgramStatus(program.id, programSchedules);
-  const statusCfg = statusConfig[status];
-
+  const lowestPrice = program.price_options?.length
+    ? Math.min(...program.price_options.map((option) => option.discounted_price))
+    : program.discounted_price ?? program.price;
   const formattedPrice = new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0,
-  }).format(program.discounted_price ?? program.price);
+  }).format(lowestPrice);
 
   return (
     <div className="group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-600 transition-all duration-300 hover:shadow-xl hover:shadow-gray-200/80 dark:hover:shadow-black/30 overflow-hidden h-full">
@@ -101,9 +76,19 @@ export default function ProgramCard({ program }: { program: Program }) {
       <div
         className={`relative h-60 overflow-hidden bg-gradient-to-br ${gradient} flex items-center justify-center`}
       >
-        <span className="text-white/25 font-black text-7xl leading-none select-none tracking-tight group-hover:scale-105 transition-transform duration-500">
-          {getInitials(program.title)}
-        </span>
+        {program.thumbnail_url ? (
+          <Image
+            src={program.thumbnail_url}
+            alt={`Gambar ${program.title}`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <span className="text-white/25 font-black text-7xl leading-none select-none tracking-tight group-hover:scale-105 transition-transform duration-500">
+            {getInitials(program.title)}
+          </span>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
         <div className="absolute top-3 left-3 flex items-center gap-2">
           <span
@@ -117,20 +102,6 @@ export default function ProgramCard({ program }: { program: Program }) {
             </span>
           )}
         </div>
-        {/* Status badge */}
-        <div className="absolute bottom-3 left-3">
-          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-sm ${statusCfg.className}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${statusCfg.dot} animate-pulse`} />
-            {statusCfg.label}
-          </span>
-        </div>
-        {program.discounted_price && (
-          <div className="absolute top-3 right-3">
-            <span className="inline-block px-2 py-1 rounded-lg bg-red-500 text-white text-xs font-bold">
-              DISKON
-            </span>
-          </div>
-        )}
       </div>
 
       {/* Content */}
@@ -156,20 +127,15 @@ export default function ProgramCard({ program }: { program: Program }) {
             <Clock className="w-3.5 h-3.5" />
             {durationLabel}
           </span>
-          <span className="flex items-center gap-1 text-gray-500 dark:text-gray-500">
-            <Users className="w-3.5 h-3.5" />
-            {openSchedule
-              ? `${openSchedule.seats_filled}/${openSchedule.seats_total} peserta`
-              : `Maks ${program.max_enrollment}`}
-          </span>
         </div>
 
         {/* Price */}
         <div className="flex items-baseline gap-2 mb-4">
+          {program.price_options?.length !== 0 && <span className="text-xs text-gray-500 dark:text-gray-400">Mulai dari</span>}
           <span className="text-gray-900 dark:text-white font-bold text-base">
-            {formattedPrice}
+            {program.price_options?.length === 0 ? "Hubungi HALTEV" : formattedPrice}
           </span>
-          {program.discounted_price && (
+          {!program.price_options?.length && program.discounted_price && (
             <span className="text-gray-500 dark:text-gray-500 text-xs line-through">
               {new Intl.NumberFormat("id-ID", {
                 style: "currency",

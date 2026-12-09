@@ -7,7 +7,7 @@ import { programs } from "@/data/programs";
 import { categories } from "@/data/categories";
 import { Program } from "@/types";
 import ProgramFilters from "./ProgramFilters";
-import { BookOpen, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 interface Props {
   searchParams: Promise<{
@@ -53,28 +53,41 @@ export default async function ProgramsPage({ searchParams }: Props) {
       <Navbar />
       <main className="min-h-screen bg-white dark:bg-slate-950">
         {/* Hero */}
-        <section className="relative pt-28 pb-16 overflow-hidden bg-gray-50 dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800">
+        <section className="relative pt-32 pb-12 sm:pt-36 sm:pb-16 overflow-hidden bg-gradient-to-br from-sky-50 via-white to-blue-100 dark:from-[#071433] dark:via-[#051028] dark:to-[#0a1d4d] border-b border-gray-200 dark:border-slate-800">
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-0 left-0 w-96 h-96 rounded-full bg-cyan-100 dark:bg-cyan-500/5 blur-3xl" />
-            <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-blue-100 dark:bg-blue-500/5 blur-3xl" />
+            <div className="absolute -top-24 left-1/3 w-96 h-96 rounded-full bg-cyan-300/30 dark:bg-cyan-500/10 blur-3xl" />
+            <div className="absolute -bottom-32 right-0 w-[28rem] h-[28rem] rounded-full bg-blue-400/25 dark:bg-blue-600/20 blur-3xl" />
           </div>
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <Reveal>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
-                <BookOpen className="w-3.5 h-3.5" />
-                {filtered.length} Program Tersedia
-              </span>
-              <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+
+              <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-900 dark:text-white mb-5 leading-tight">
                 Semua{" "}
-                <span className="bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text text-transparent">
+                <span className="relative inline-block bg-gradient-to-r from-cyan-400 to-blue-600 bg-clip-text text-transparent">
                   Program
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 200 12"
+                    preserveAspectRatio="none"
+                    className="absolute left-0 -bottom-2 w-full h-2.5"
+                    fill="none"
+                  >
+                    <path d="M2 8C40 2 120 1 198 7" stroke="url(#programs-underline)" strokeWidth="3" strokeLinecap="round" />
+                    <defs>
+                      <linearGradient id="programs-underline" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stopColor="#22d3ee" />
+                        <stop offset="1" stopColor="#2563eb" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
                 </span>
               </h1>
-              <p className="text-gray-500 dark:text-gray-400 text-lg max-w-xl mx-auto">
-                Dari bootcamp intensif hingga kursus reguler, temukan jalur belajar yang paling sesuai
-                dengan tujuan karirmu.
+              <p className="text-gray-600 dark:text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                Jelajahi seluruh pilihan program pelatihan di Haltev, mulai dari bootcamp, kelas
+                intensif, hingga kelas reguler sesuai tujuan kariermu.
               </p>
             </Reveal>
+
           </div>
         </section>
 

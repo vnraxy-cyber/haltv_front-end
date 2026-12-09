@@ -50,17 +50,33 @@ export interface ProgramPhase {
   topics: string[];
 }
 
+export interface ProgramPriceOption {
+  label: string;
+  original_price?: number;
+  discounted_price: number;
+  schedule_label?: string;
+  sessions?: string;
+}
+
 export interface Program {
   id: string;
   type: ProgramType;
   title: string;
   slug: string;
+  official_url?: string;
+  schedule_summary?: string;
+  payment_methods?: string[];
+  career_path_ids?: string[];
   description: string;
   short_description: string;
   thumbnail_url: string;
   duration_weeks: number;
+  duration_label?: string;
   price: number;
   discounted_price?: number;
+  weekend_price?: number;
+  weekend_discounted_price?: number;
+  price_options?: ProgramPriceOption[];
   level: ProgramLevel;
   audience: AudienceType;
   category_id: string;

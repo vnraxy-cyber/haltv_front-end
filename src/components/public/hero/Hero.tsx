@@ -1,56 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
-import { ArrowRight, Users, BookOpen, Award, TrendingUp, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { ArrowRight, MessageCircle, Database, Code2, Megaphone, ShieldCheck } from "lucide-react";
 
-const stats = [
-  { icon: Users,      target: 10000, suffix: "+", label: "Alumni" },
-  { icon: BookOpen,   target: 50,    suffix: "+", label: "Program" },
-  { icon: Award,      target: 95,    suffix: "%", label: "Tingkat Penempatan" },
-  { icon: TrendingUp, target: 3,     suffix: "x", label: "Rata-rata Kenaikan Gaji" },
+// Chip melayang di sekitar visual (mengikuti layout Career Path: teks singkat + visual)
+const chips = [
+  { icon: Database, label: "Data Science & AI", pos: "top-6 left-0 sm:-left-4", tint: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300", delay: 0 },
+  { icon: Code2, label: "Software Engineering", pos: "top-24 right-0 sm:-right-6", tint: "bg-cyan-50 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-300", delay: 0.8 },
+  { icon: Megaphone, label: "Digital Marketing", pos: "bottom-24 left-0 sm:-left-8", tint: "bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-300", delay: 1.6 },
+  { icon: ShieldCheck, label: "Cyber Security", pos: "bottom-6 right-2 sm:-right-2", tint: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-300", delay: 2.4 },
 ];
-
-function Counter({ target, suffix }: { target: number; suffix: string }) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-
-  useEffect(() => {
-    if (!inView) return;
-    const duration = 1600;
-    const steps = 60;
-    const increment = target / steps;
-    let current = 0;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(current));
-      }
-    }, duration / steps);
-    return () => clearInterval(timer);
-  }, [inView, target]);
-
-  return (
-    <span ref={ref}>
-      {count.toLocaleString("id-ID")}
-      {suffix}
-    </span>
-  );
-}
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white dark:bg-slate-950">
+    <section className="relative flex items-center overflow-hidden bg-white dark:bg-slate-950 min-h-[72vh]">
       {/* Background blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-[700px] h-[700px] rounded-full bg-blue-100 dark:bg-blue-600/8 blur-3xl" />
         <div className="absolute -bottom-40 -right-40 w-[700px] h-[700px] rounded-full bg-cyan-100 dark:bg-cyan-500/8 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-sky-50 dark:bg-blue-500/5 blur-3xl" />
       </div>
 
       {/* Grid overlay */}
@@ -62,58 +31,67 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 text-center">
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 1, y: 0 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl sm:text-5xl lg:text-7xl font-bold text-gray-900 dark:text-white leading-tight mb-6"
-        >
-          Belajar Teknologi &{" "}
-          <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 bg-clip-text text-transparent">
-            AI
-          </span>{" "}
-          <br className="hidden sm:block" />
-          dari Pemula hingga Profesional
-        </motion.h1>
+      <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-40 pb-10 lg:pt-36 grid lg:grid-cols-2 gap-14 items-center">
+        {/* Teks singkat */}
+        <div className="text-center lg:text-left">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-5">
+            Belajar Teknologi &{" "}
+            <span className="bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 bg-clip-text text-transparent">
+              AI
+            </span>{" "}
+            dari Pemula hingga Profesional
+          </h1>
 
-        {/* Subtitle */}
-        <p className="text-gray-500 dark:text-gray-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10">
-          Kuasai skill digital terkini bersama mentor berpengalaman. Program Bootcamp, Kursus
-          Reguler, dan Intensif dirancang untuk mempersiapkanmu berkarir di industri teknologi.
-        </p>
+          <p className="text-gray-500 dark:text-gray-400 text-lg max-w-md mx-auto lg:mx-0 mb-8">
+            Kuasai skill digital terkini bersama mentor berpengalaman.
+          </p>
 
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <Link
-            href="/programs"
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/25"
-          >
-            Lihat Semua Program
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="#"
-            className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-800 dark:text-white font-semibold text-base hover:bg-gray-50 dark:hover:bg-slate-700 hover:border-gray-400 dark:hover:border-slate-500 transition-colors shadow-sm"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Konsultasi Gratis
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <Link
+              href="/programs"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold text-base hover:opacity-90 transition-opacity shadow-lg shadow-blue-500/25"
+            >
+              Lihat Semua Program
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="#"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 border border-gray-300 dark:border-slate-600 text-gray-800 dark:text-white font-semibold text-base hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors shadow-sm"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Konsultasi Gratis
+            </Link>
+          </div>
         </div>
 
-        {/* Stats — animated counter */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto">
-          {stats.map(({ icon: Icon, target, suffix, label }) => (
-            <div
+        {/* Visual */}
+        <div className="relative mx-auto w-full max-w-md h-[420px] sm:h-[460px]">
+          <div className="absolute inset-6 rounded-full bg-gradient-to-br from-sky-100 via-blue-50 to-cyan-100 dark:from-blue-500/15 dark:via-slate-900 dark:to-cyan-500/10" />
+          <div className="absolute inset-0 m-auto w-[78%] aspect-square rounded-full border border-cyan-200/70 dark:border-cyan-500/20" />
+          <div className="absolute inset-0 m-auto w-[58%] aspect-square rounded-full border border-blue-200/70 dark:border-blue-500/20" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Image
+              src="/img/Logo-Haltev-Transparan.png"
+              alt="HALTEV"
+              width={360}
+              height={360}
+              className="h-auto w-56 drop-shadow-[0_12px_30px_rgba(14,165,233,0.45)] sm:w-64 lg:w-72"
+              priority
+            />
+          </div>
+
+          {chips.map(({ icon: Icon, label, pos, tint, delay }) => (
+            <motion.div
               key={label}
-              className="flex flex-col items-center gap-1 p-4 rounded-2xl bg-gray-50 dark:bg-slate-900/60 border border-gray-100 dark:border-slate-800/60"
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay }}
+              className={`absolute ${pos} flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow-lg shadow-slate-900/10 text-sm font-semibold text-gray-800 dark:text-gray-100 whitespace-nowrap`}
             >
-              <Icon className="w-5 h-5 text-cyan-500 mb-1" />
-              <span className="text-gray-900 dark:text-white font-bold text-2xl">
-                <Counter target={target} suffix={suffix} />
+              <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${tint}`}>
+                <Icon className="w-4 h-4" />
               </span>
-              <span className="text-gray-400 dark:text-gray-500 text-xs text-center">{label}</span>
-            </div>
+              {label}
+            </motion.div>
           ))}
         </div>
       </div>

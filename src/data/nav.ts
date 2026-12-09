@@ -8,27 +8,32 @@ export const bootcampItems: NavItem[] = [
   {
     label: "AI Digital Marketing Specialist Bootcamp",
     href: "/programs/ai-digital-marketing-bootcamp",
-    description: "Kuasai strategi pemasaran digital berbasis AI — dari SEO, paid ads, hingga marketing automation selama 6 bulan.",
+    description: "Belajar WordPress, toko online, SEO, Google Business, social media, email marketing, iklan, dan AI.",
   },
   {
     label: "AI-Enhanced Fullstack Website Bootcamp",
     href: "/programs/ai-fullstack-website-bootcamp",
-    description: "Bangun aplikasi web fullstack production-ready dengan React, Next.js, dan Node.js dipandu AI tools.",
+    description: "Pelajari HTML, CSS, JavaScript, PHP, MySQL, CRUD, API, Laravel, dan AI untuk pengembangan web.",
   },
   {
     label: "AI-Enhanced Fullstack Android Bootcamp",
     href: "/programs/ai-fullstack-android-bootcamp",
-    description: "Jadilah Android developer profesional menggunakan React Native, Firebase, dan integrasi AI modern.",
+    description: "Bangun aplikasi Android native menggunakan Java, Android Studio, API, SQLite, Firebase, dan AI.",
   },
   {
     label: "AI Machine Learning & Data Science Bootcamp",
     href: "/programs/ai-machine-learning-bootcamp",
-    description: "Pelajari machine learning, deep learning, dan MLOps secara mendalam untuk karir di bidang AI.",
+    description: "Belajar Python, statistik, analisis data, clustering, MySQL, machine learning, dan prediksi.",
   },
   {
     label: "AI Web & Mobile Dev Bootcamp (React Stack)",
     href: "/programs/ai-web-mobile-bootcamp",
-    description: "Kuasai pengembangan web dan mobile sekaligus menggunakan React dan React Native dengan bantuan AI.",
+    description: "Kembangkan aplikasi web dan mobile dengan JavaScript ES6, React, React Native, Node.js, SQL, dan AI.",
+  },
+  {
+    label: "Java Spring Boot & Japanese Language Proficiency",
+    href: "/programs/java-spring-bootcamp",
+    description: "Pelajari Java Spring Boot, MyBatis, SQL, AI-assisted coding, dan bahasa Jepang profesional untuk tim IT.",
   },
 ];
 
@@ -39,19 +44,22 @@ export const businessItems: NavItem[] = [
     description: "Program pelatihan teknologi dan AI yang dirancang khusus untuk tim dan karyawan korporat.",
   },
   {
-    label: "Digital Services",
-    href: "/business/digital-services",
-    description: "Layanan pengembangan produk digital, konsultasi teknologi, dan transformasi digital untuk bisnis.",
-  },
-  {
-    label: "Hiring Partner",
+    label: "Hire Our Grads",
     href: "/business/hiring-partner",
     description: "Rekrut talenta digital terbaik dari jaringan alumni HALTEV yang sudah terverifikasi skill-nya.",
   },
+];
+
+export const digitalServicesItems: NavItem[] = [
   {
-    label: "Corporate Social Responsibility (CSR)",
-    href: "/business/csr",
-    description: "Program CSR literasi digital dan pelatihan teknologi untuk komunitas dan masyarakat luas.",
+    label: "Digitalisasi UMKM",
+    href: "/business/digitalisasi-umkm",
+    description: "Bantu UMKM go digital: dari kehadiran online, toko online, hingga pengelolaan pemasaran digital.",
+  },
+  {
+    label: "Digital Growth & Revenue Optimization",
+    href: "/business/digital-services#digital-growth-revenue",
+    description: "Optimasi pertumbuhan dan pendapatan bisnis melalui strategi dan eksekusi digital berbasis data.",
   },
 ];
 
@@ -68,35 +76,10 @@ export const sertifikasiItems: NavItem[] = [
   },
 ];
 
-export const belajarMandiriItems: NavItem[] = [
-  {
-    label: "Video On-Demand",
-    href: "/belajar-mandiri/video",
-    description: "Akses ratusan jam video pembelajaran yang bisa ditonton kapan saja dan di mana saja.",
-  },
-  {
-    label: "E-Book & Modul",
-    href: "/belajar-mandiri/ebook",
-    description: "Materi belajar terstruktur dalam format digital yang bisa diunduh dan dipelajari offline.",
-  },
-  {
-    label: "Proyek Latihan",
-    href: "/belajar-mandiri/projects",
-    description: "Kerjakan proyek nyata untuk membangun portofolio dan mengasah skill secara praktikal.",
-  },
-  {
-    label: "Komunitas & Forum",
-    href: "/belajar-mandiri/komunitas",
-    description: "Bergabung dengan ribuan pelajar aktif, tanya jawab, dan belajar bersama komunitas HALTEV.",
-  },
-];
-
 export interface KursusItem {
   label: string;
   href: string;
   description: string;
-  technologies: string[];
-  outcome: string;
 }
 
 export interface KursusCategory {
@@ -105,147 +88,221 @@ export interface KursusCategory {
   items: KursusItem[];
 }
 
+// Struktur mengikuti menu "Program Kursus Unggulan" di haltev.id.
+// Menu tanpa halaman kelas sendiri diarahkan ke /programs.
 export const kursusCategories: KursusCategory[] = [
   {
     category: "Data Science & AI",
-    description: "Kuasai analisis data, machine learning, dan AI engineering dari fondasi hingga level profesional siap kerja.",
+    description: "Kuasai data science dan kecerdasan buatan, dari dasar Python hingga AI engineering.",
     items: [
       {
-        label: "Beginner Level",
+        label: "Intro to Python & AI for Data Science",
         href: "/programs/data-science-beginner",
-        description: "Fondasi data science: statistik, Python, dan eksplorasi data dari nol.",
-        technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Jupyter"],
-        outcome: "Mampu mengolah dan memvisualisasikan data secara mandiri.",
+        description: "Fondasi Python dan AI untuk data science dari nol.",
       },
       {
-        label: "Intermediate Level",
-        href: "/programs/ai-machine-learning-bootcamp",
-        description: "Machine learning klasik, feature engineering, dan model evaluation.",
-        technologies: ["Scikit-learn", "XGBoost", "SQL", "Seaborn", "Tableau"],
-        outcome: "Membangun dan mengevaluasi model ML untuk kasus bisnis nyata.",
+        label: "Prompting Iterative AI",
+        href: "/programs/prompting-iterative-ai",
+        description: "Artificial Intelligence: teknik prompting iteratif untuk hasil AI yang lebih akurat.",
       },
       {
-        label: "Big Data Engineering",
-        href: "/programs",
-        description: "Arsitektur data skala besar, pipeline ETL, dan cloud data platform.",
-        technologies: ["Apache Spark", "Kafka", "Airflow", "BigQuery", "dbt"],
-        outcome: "Merancang pipeline data produksi skala enterprise.",
+        label: "AI Engineer",
+        href: "/programs/ai-engineer",
+        description: "Artificial Intelligence: membangun solusi berbasis AI sebagai AI engineer.",
       },
     ],
   },
   {
     category: "AI-Driven Software Engineering",
-    description: "Bangun aplikasi web, mobile, dan infrastruktur cloud dengan standar industri dan bantuan AI modern.",
+    description: "Bangun aplikasi web, mobile, big data, dan infrastruktur DevOps dengan bantuan AI.",
     items: [
       {
-        label: "Web Developer",
-        href: "/programs/ai-fullstack-website-bootcamp",
-        description: "Fullstack web development modern dengan React, Next.js, dan REST/GraphQL API.",
-        technologies: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL"],
-        outcome: "Membangun dan men-deploy aplikasi web production-ready.",
+        label: "Algorithms, C & Data Structures with AI Applications",
+        href: "/programs/algorithms-c-data-structures",
+        description: "Beginner Level — logika algoritma, bahasa C, dan struktur data.",
       },
       {
-        label: "Mobile App Developer",
-        href: "/programs/ai-fullstack-android-bootcamp",
-        description: "Pengembangan aplikasi Android & iOS dengan React Native dan Expo.",
-        technologies: ["React Native", "Expo", "Firebase", "TypeScript", "Redux"],
-        outcome: "Merilis aplikasi mobile ke Google Play & App Store.",
+        label: "AI-Powered Website Programming",
+        href: "/programs/ai-powered-website-programming",
+        description: "Beginner Level — dasar pemrograman website dengan bantuan AI.",
       },
       {
-        label: "DevOps Engineer",
-        href: "/programs",
-        description: "CI/CD, containerisasi, cloud infrastructure, dan monitoring produksi.",
-        technologies: ["Docker", "Kubernetes", "GitHub Actions", "AWS", "Terraform"],
-        outcome: "Mengelola infrastruktur cloud dan pipeline deployment otomatis.",
+        label: "AI-Powered Android App Development",
+        href: "/programs/ai-powered-android-app-development",
+        description: "Beginner Level — dasar pembuatan aplikasi Android dengan Java dan AI.",
+      },
+      {
+        label: "Laravel & AI Web Engineering",
+        href: "/programs/laravel-ai-web-engineering",
+        description: "Intermediate · Web Developer — pengembangan web dengan Laravel dan AI.",
+      },
+      {
+        label: "AI-Powered Fullstack JavaScript (React & Express)",
+        href: "/programs/ai-powered-fullstack-javascript",
+        description: "Intermediate · Web Developer — fullstack JavaScript dengan React dan Express.",
+      },
+      {
+        label: "Django Python Developer with AI Integration",
+        href: "/programs/django-python-developer",
+        description: "Intermediate · Web Developer — web development dengan Django dan integrasi AI.",
+      },
+      {
+        label: "Android Kotlin Developer with AI Integration",
+        href: "/programs/android-kotlin-developer",
+        description: "Intermediate · Mobile App Developer — aplikasi Android dengan Kotlin dan AI.",
+      },
+      {
+        label: "AI-Integrated React Native Development",
+        href: "/programs/ai-react-native-development",
+        description: "Intermediate · Mobile App Developer — aplikasi mobile lintas platform dengan React Native.",
+      },
+      {
+        label: "Professional Flutter Mobile Engineer with AI",
+        href: "/programs/flutter-mobile-engineer",
+        description: "Intermediate · Mobile App Developer — aplikasi mobile dengan Flutter dan AI.",
+      },
+      {
+        label: "Big Data & Integration Engineer with AI",
+        href: "/programs/big-data-integration-engineer",
+        description: "Intermediate · Big Data — pengolahan dan integrasi data skala besar.",
+      },
+      {
+        label: "DevOps & AIOps Engineering",
+        href: "/programs/devops-aiops-engineering",
+        description: "Intermediate · DevOps — CI/CD, otomasi infrastruktur, dan AIOps.",
+      },
+    ],
+  },
+  {
+    category: "Intelligent IoT Engineering",
+    description: "Rancang perangkat dan sistem Internet of Things yang cerdas.",
+    items: [
+      {
+        label: "Intelligent IoT Engineering",
+        href: "/programs/intelligent-iot-engineering",
+        description: "Belajar membangun sistem IoT yang terhubung dan cerdas.",
       },
     ],
   },
   {
     category: "Digital Marketing with AI",
-    description: "Strategi pemasaran digital modern berbasis data dan AI — dari SEO hingga performance ads dan marketing automation.",
+    description: "Strategi pemasaran digital modern berbasis data dan AI.",
     items: [
       {
-        label: "Beginner Level",
+        label: "Digital Marketing with AI",
         href: "/programs/digital-marketing-intensive",
-        description: "Dasar digital marketing: SEO, social media, content strategy, dan Google Ads.",
-        technologies: ["Google Analytics", "Meta Ads", "Canva", "ChatGPT", "Mailchimp"],
-        outcome: "Mengelola kampanye digital marketing dari awal hingga laporan.",
-      },
-      {
-        label: "Intermediate Level",
-        href: "/programs/ai-digital-marketing-bootcamp",
-        description: "Marketing automation, performance marketing, dan AI-driven campaign optimization.",
-        technologies: ["HubSpot", "Semrush", "Google Ads", "Meta Business", "n8n"],
-        outcome: "Mengoptimalkan ROI kampanye digital menggunakan data dan AI.",
+        description: "Dasar digital marketing: SEO, social media, content strategy, dan iklan digital dengan AI.",
       },
     ],
   },
   {
     category: "Modern Cyber Security",
-    description: "Pelajari keamanan siber dari dasar hingga ethical hacking dan penetration testing di era ancaman modern.",
+    description: "Pelajari keamanan siber dari dasar hingga ethical hacking di era ancaman modern.",
     items: [
       {
-        label: "Beginner Level",
+        label: "Modern Cyber Security",
         href: "/programs/modern-cyber-security",
-        description: "Fondasi keamanan siber: networking, Linux, dan ancaman umum.",
-        technologies: ["Linux", "Wireshark", "Nmap", "Kali Linux", "Metasploit"],
-        outcome: "Memahami dan mengidentifikasi ancaman siber dasar.",
-      },
-      {
-        label: "Intermediate — Ethical Hacking",
-        href: "/programs/modern-cyber-security",
-        description: "Penetration testing, vulnerability assessment, dan security auditing.",
-        technologies: ["Burp Suite", "Metasploit", "OWASP", "Python", "Nessus"],
-        outcome: "Melakukan penetration testing dan menulis laporan keamanan profesional.",
+        description: "Fondasi keamanan siber, penetration testing, dan security auditing.",
       },
     ],
   },
   {
-    category: "AI Based Quality Assurance",
-    description: "Jadi QA Engineer profesional dengan skill automation testing dan AI-assisted pipeline yang diakui industri.",
-    items: [
-      {
-        label: "Manual & Automation QA",
-        href: "/programs/ai-based-quality-assurance",
-        description: "Testing fundamentals, test case design, dan pengenalan automation testing.",
-        technologies: ["Selenium", "Postman", "Jira", "TestNG", "Cypress"],
-        outcome: "Menulis test case dan melakukan API testing secara mandiri.",
-      },
-      {
-        label: "AI-Powered QA Engineering",
-        href: "/programs/ai-based-quality-assurance",
-        description: "Automation framework modern dan AI-assisted testing pipeline.",
-        technologies: ["Playwright", "Cypress", "Jest", "GitHub Actions", "Appium"],
-        outcome: "Membangun framework automation testing end-to-end berbasis AI.",
-      },
-    ],
-  },
-  {
-    category: "Program Khusus",
-    description: "Program unik untuk game developer, anak-anak, profesional non-IT, dan yang ingin belajar dengan pendamping pribadi.",
+    category: "AI-Integrated Game Development",
+    description: "Desain dan kembangkan game dengan integrasi AI.",
     items: [
       {
         label: "AI-Integrated Game Development",
         href: "/programs/ai-game-development",
-        description: "Desain dan pengembangan game 2D/3D dengan Unity dan integrasi AI.",
-        technologies: ["Unity", "C#", "Blender", "ML-Agents", "Photon"],
-        outcome: "Merilis game indie yang siap dipublikasikan di platform digital.",
+        description: "Desain dan pengembangan game 2D/3D dengan integrasi AI.",
+      },
+    ],
+  },
+  {
+    category: "Microsoft Office & AI Tools",
+    description: "Tingkatkan produktivitas kerja dengan Microsoft Office yang didukung AI.",
+    items: [
+      {
+        label: "Microsoft Word Beginner with AI",
+        href: "/programs/microsoft-word-beginner",
+        description: "MS Word Powered by AI — level beginner.",
       },
       {
-        label: "Smart AI Coding for Kids",
+        label: "Microsoft Word Intermediate with AI",
+        href: "/programs/microsoft-word-intermediate",
+        description: "MS Word Powered by AI — level intermediate.",
+      },
+      {
+        label: "Microsoft Excel Beginner with AI",
+        href: "/programs/microsoft-excel-beginner",
+        description: "MS Excel Powered by AI — level beginner.",
+      },
+      {
+        label: "Microsoft Excel Intermediate with AI",
+        href: "/programs/microsoft-excel-intermediate",
+        description: "MS Excel Powered by AI — level intermediate.",
+      },
+      {
+        label: "Microsoft PowerPoint Beginner with AI",
+        href: "/programs/microsoft-powerpoint-beginner",
+        description: "MS PowerPoint Powered by AI — level beginner.",
+      },
+      {
+        label: "Microsoft PowerPoint Intermediate with AI",
+        href: "/programs/microsoft-powerpoint-intermediate",
+        description: "MS PowerPoint Powered by AI — level intermediate.",
+      },
+      {
+        label: "Microsoft Power BI Beginner with AI",
+        href: "/programs/microsoft-power-bi-beginner",
+        description: "MS Power BI Powered by AI — level beginner.",
+      },
+      {
+        label: "Microsoft Power BI Intermediate with AI",
+        href: "/programs/microsoft-power-bi-intermediate",
+        description: "MS Power BI Powered by AI — level intermediate.",
+      },
+    ],
+  },
+  {
+    category: "Smart AI Coding for Kids",
+    description: "Belajar coding seru untuk anak dan remaja dengan bantuan AI.",
+    items: [
+      {
+        label: "AI Smart Coding – Kids Level 1",
         href: "/programs/smart-ai-coding-kids",
-        description: "Belajar coding seru untuk anak usia 8–16 tahun dengan pendekatan visual dan game.",
-        technologies: ["Scratch", "Python Basics", "MIT App Inventor", "Micro:bit"],
-        outcome: "Membuat program dan game sederhana secara mandiri.",
+        description: "Untuk siswa SD kelas 1–3.",
       },
       {
-        label: "Microsoft Office & AI Tools",
+        label: "AI Smart Coding – Kids Level 2",
+        href: "/programs/smart-ai-coding-kids-level-2",
+        description: "Untuk siswa SD kelas 4–6.",
+      },
+      {
+        label: "AI App & Game Developer for Teens",
+        href: "/programs/ai-app-game-developer-teens",
+        description: "Untuk siswa SMP kelas 7–9.",
+      },
+    ],
+  },
+  {
+    category: "Program Lainnya",
+    description: "Format belajar khusus sesuai kebutuhan pribadi, sekolah, dan kampus.",
+    items: [
+      {
+        label: "Private 1 on 1",
+        href: "/programs/private-1-on-1",
+        description: "Belajar dengan pendamping pribadi sesuai tujuanmu.",
+      },
+      {
+        label: "School & Campus Partner",
+        href: "/programs/school-campus-partner",
+        description: "Kerja sama program pelatihan untuk sekolah dan kampus.",
+      },
+      {
+        label: "Fundamentals Program",
         href: "/programs",
-        description: "Kuasai produktivitas kerja modern dengan Office 365 dan AI tools.",
-        technologies: ["Excel", "PowerPoint", "Word", "Copilot", "ChatGPT"],
-        outcome: "Meningkatkan produktivitas kerja harian menggunakan AI dan Office.",
+        description: "Program dasar untuk membangun fondasi sebelum masuk ke kelas lanjutan.",
       },
     ],
   },
 ];
-

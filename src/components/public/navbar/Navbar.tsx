@@ -5,12 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ChevronDown, Moon, Sun, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import PromoBar from "@/components/public/shared/PromoBar";
 import {
   bootcampItems,
   kursusCategories,
   businessItems,
   sertifikasiItems,
-  belajarMandiriItems,
+  digitalServicesItems,
   NavItem,
 } from "@/data/nav";
 
@@ -34,7 +35,7 @@ function useTheme() {
   return { dark, toggle };
 }
 
-function SimpleDropdown({ items }: { items: NavItem[] }) {
+function SimpleDropdown({ items, onSelectItem }: { items: NavItem[]; onSelectItem?: (item: NavItem) => void }) {
   const [active, setActive] = useState<NavItem>(items[0]);
 
   return (
@@ -43,15 +44,21 @@ function SimpleDropdown({ items }: { items: NavItem[] }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.16 }}
-      className="absolute top-full left-0 mt-2 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/60 shadow-2xl shadow-black/10 dark:shadow-black/50 z-50 overflow-hidden flex"
-      style={{ minWidth: 520 }}
+      className="w-[560px] max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/60 shadow-2xl shadow-black/10 dark:shadow-black/50 z-50 overflow-hidden flex"
     >
       <div className="w-52 flex-shrink-0 border-r border-gray-100 dark:border-slate-800 py-3">
         {items.map((item) => {
           const isActive = active.href === item.href;
           return (
-            <button
-              key={item.href}
+            <Link
+              href={item.href}
+              key={`${item.href}-${item.label}`}
+              onClick={(event) => {
+                if (onSelectItem) {
+                  event.preventDefault();
+                  onSelectItem(item);
+                }
+              }}
               onMouseEnter={() => setActive(item)}
               className={`w-full text-left flex items-center justify-between px-4 py-2.5 text-sm transition-all duration-150 ${
                 isActive
@@ -65,12 +72,12 @@ function SimpleDropdown({ items }: { items: NavItem[] }) {
                   isActive ? "opacity-100 text-cyan-500" : "opacity-0"
                 }`}
               />
-            </button>
+            </Link>
           );
         })}
       </div>
 
-      <div className="flex-1 p-5 flex flex-col justify-start">
+      <div className="flex-1 min-w-0 p-5 flex flex-col justify-start break-words">
         <AnimatePresence mode="wait">
           <motion.div
             key={active.href}
@@ -99,72 +106,7 @@ function SimpleDropdown({ items }: { items: NavItem[] }) {
   );
 }
 
-function DropdownMenu({ items }: { items: NavItem[] }) {
-  const [active, setActive] = useState<NavItem>(items[0]);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 8 }}
-      transition={{ duration: 0.16 }}
-      className="absolute top-full left-0 mt-2 rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/60 shadow-2xl shadow-black/10 dark:shadow-black/50 z-50 overflow-hidden flex"
-      style={{ minWidth: 520 }}
-    >
-      <div className="w-52 flex-shrink-0 border-r border-gray-100 dark:border-slate-800 py-3">
-        {items.map((item) => {
-          const isActive = active.href === item.href;
-          return (
-            <button
-              key={item.href}
-              onMouseEnter={() => setActive(item)}
-              className={`w-full text-left flex items-center justify-between px-4 py-2.5 text-sm transition-all duration-150 ${
-                isActive
-                  ? "text-cyan-600 dark:text-cyan-400 font-semibold bg-cyan-50 dark:bg-slate-800"
-                  : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800/50"
-              }`}
-            >
-              {item.label}
-              <ArrowRight
-                className={`w-3.5 h-3.5 flex-shrink-0 transition-opacity ${
-                  isActive ? "opacity-100 text-cyan-500" : "opacity-0"
-                }`}
-              />
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="flex-1 p-5 flex flex-col justify-start">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active.href}
-            initial={{ opacity: 0, x: 6 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 6 }}
-            transition={{ duration: 0.15 }}
-          >
-            <p className="text-[11px] font-bold text-gray-400 dark:text-slate-500 uppercase tracking-widest mb-2">
-              {active.label}
-            </p>
-            <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mb-4">
-              {active.description}
-            </p>
-            <Link
-              href={active.href}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition-colors group"
-            >
-              Pelajari lebih lanjut
-              <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </motion.div>
-  );
-}
-
-function MegaMenu() {
+function MegaMenu({ onSelectItem }: { onSelectItem?: (item: NavItem) => void }) {
   const [activeCategory, setActiveCategory] = useState(kursusCategories[0]);
 
   return (
@@ -173,7 +115,7 @@ function MegaMenu() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 8 }}
       transition={{ duration: 0.18 }}
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[700px] rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/60 shadow-2xl shadow-black/10 dark:shadow-black/50 z-50 overflow-hidden flex"
+      className="w-[700px] max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-700/60 shadow-2xl shadow-black/10 dark:shadow-black/50 z-50 overflow-hidden flex"
     >
       <div className="w-[240px] flex-shrink-0 border-r border-gray-100 dark:border-slate-800 py-3">
         {kursusCategories.map((cat) => {
@@ -200,7 +142,7 @@ function MegaMenu() {
         })}
       </div>
 
-      <div className="flex-1 p-6">
+      <div className="flex-1 min-w-0 p-6 max-h-[min(70vh,520px)] overflow-y-auto overscroll-contain">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.category}
@@ -218,8 +160,14 @@ function MegaMenu() {
             <div className="space-y-1">
               {activeCategory.items.map((item) => (
                 <Link
-                  key={item.href}
+                  key={`${item.href}-${item.label}`}
                   href={item.href}
+                  onClick={(event) => {
+                    if (onSelectItem) {
+                      event.preventDefault();
+                      onSelectItem(item);
+                    }
+                  }}
                   className="group flex items-center justify-between px-3 py-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
                 >
                   <div>
@@ -241,14 +189,24 @@ function MegaMenu() {
   );
 }
 
+const alignClass = {
+  left: "left-0",
+  center: "left-1/2 -translate-x-1/2",
+  right: "right-0",
+} as const;
+
 function NavDropdownItem({
   label,
   href,
   children,
+  align = "left",
+  onLabelClick,
 }: {
   label: string;
   href?: string;
   children: React.ReactNode;
+  align?: keyof typeof alignClass;
+  onLabelClick?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -265,13 +223,23 @@ function NavDropdownItem({
     <div
       ref={ref}
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={() => {
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setOpen(true);
+      }}
+      onMouseLeave={() => {
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setOpen(false);
+      }}
     >
-      <div className="flex items-center gap-0.5 py-2">
+      <div className="flex items-center gap-0.5 px-2 xl:px-2.5 py-2 rounded-lg whitespace-nowrap hover:bg-gray-100/70 dark:hover:bg-slate-800/60 transition-colors">
         {href ? (
           <Link
             href={href}
+            onClick={(event) => {
+              if (onLabelClick) {
+                event.preventDefault();
+                onLabelClick();
+              }
+            }}
             className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
           >
             {label}
@@ -280,7 +248,12 @@ function NavDropdownItem({
           <span className="text-sm font-medium text-gray-700 dark:text-gray-200">{label}</span>
         )}
         <button
-          onClick={() => setOpen((p) => !p)}
+          onClick={() => {
+            const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+            setOpen((isOpen) => supportsHover ? true : !isOpen);
+          }}
+          aria-label={`Buka menu ${label}`}
+          aria-expanded={open}
           className="p-0.5 text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
         >
           <ChevronDown
@@ -288,12 +261,15 @@ function NavDropdownItem({
           />
         </button>
       </div>
-      <AnimatePresence>{open && children}</AnimatePresence>
+      {/* pt-2 (bukan margin) menjaga hover tetap aktif saat kursor turun ke dropdown */}
+      <div className={`absolute top-full z-50 pt-2 ${alignClass[align]}`}>
+        <AnimatePresence>{open && children}</AnimatePresence>
+      </div>
     </div>
   );
 }
 
-function MobileAccordion({ label, items }: { label: string; items: { label: string; href: string }[] }) {
+function MobileAccordion({ label, items, onSelectItem }: { label: string; items: NavItem[]; onSelectItem?: (item: NavItem) => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div>
@@ -317,8 +293,14 @@ function MobileAccordion({ label, items }: { label: string; items: { label: stri
           >
             {items.map((item) => (
               <Link
-                key={item.href}
+                key={`${item.href}-${item.label}`}
                 href={item.href}
+                onClick={(event) => {
+                  if (onSelectItem) {
+                    event.preventDefault();
+                    onSelectItem(item);
+                  }
+                }}
                 className="block py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
               >
                 {item.label}
@@ -331,7 +313,7 @@ function MobileAccordion({ label, items }: { label: string; items: { label: stri
   );
 }
 
-function MobileMegaAccordion() {
+function MobileMegaAccordion({ onSelectItem }: { onSelectItem?: (item: NavItem) => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div>
@@ -360,8 +342,14 @@ function MobileMegaAccordion() {
                 </p>
                 {cat.items.map((item) => (
                   <Link
-                    key={item.href}
+                    key={`${item.href}-${item.label}`}
                     href={item.href}
+                    onClick={(event) => {
+                      if (onSelectItem) {
+                        event.preventDefault();
+                        onSelectItem(item);
+                      }
+                    }}
                     className="block py-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
                   >
                     {item.label}
@@ -380,6 +368,15 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { dark, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
+  const [promo, setPromo] = useState<{ image: string; href: string; label: string } | null>(null);
+  const openCategoryPromo = (image: string) => (item: NavItem) => {
+    setPromo({ image, href: item.href, label: item.label });
+    setMobileOpen(false);
+  };
+  const openMenuPromo = (image: string, href: string, label: string) => () => {
+    setPromo({ image, href, label });
+    setMobileOpen(false);
+  };
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 16);
@@ -395,10 +392,11 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
+      <PromoBar hidden={scrolled} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center h-16">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="flex items-center shrink-0 mr-2 xl:mr-8">
             <Image
               src="/img/Logo-Haltev-New.png"
               alt="HALTEV"
@@ -410,32 +408,32 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Nav — centered in remaining space */}
-          <nav className="hidden lg:flex flex-1 items-center justify-center gap-6">
-            <NavDropdownItem label="Bootcamp" href="/programs?type=bootcamp">
-              <DropdownMenu items={bootcampItems} />
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-1">
+            <NavDropdownItem label="Bootcamp" href="/programs?type=bootcamp" onLabelClick={openMenuPromo("/img/nav-popups/bootcamp.png", "/programs?type=bootcamp", "Bootcamp")}>
+              <SimpleDropdown items={bootcampItems} onSelectItem={openCategoryPromo("/img/nav-popups/bootcamp.png")} />
             </NavDropdownItem>
-            <NavDropdownItem label="Program Kursus Unggulan" href="/programs?type=reguler">
-              <MegaMenu />
+            <NavDropdownItem label="Program Kursus Unggulan" href="/programs?type=reguler" align="center" onLabelClick={openMenuPromo("/img/nav-popups/program-kursus-unggulan.png", "/programs?type=reguler", "Program Kursus Unggulan")}>
+              <MegaMenu onSelectItem={openCategoryPromo("/img/nav-popups/program-kursus-unggulan.png")} />
             </NavDropdownItem>
             <NavDropdownItem label="Business Solution">
-              <SimpleDropdown items={businessItems} />
+              <SimpleDropdown items={businessItems} onSelectItem={openCategoryPromo("/img/nav-popups/business-solutions.png")} />
             </NavDropdownItem>
-            <NavDropdownItem label="Sertifikasi">
+            <NavDropdownItem label="Digital Services" href="/business/digital-services" align="right">
+              <SimpleDropdown items={digitalServicesItems} onSelectItem={openCategoryPromo("/img/nav-popups/digital-services.png")} />
+            </NavDropdownItem>
+            <NavDropdownItem label="Sertifikasi" align="right">
               <SimpleDropdown items={sertifikasiItems} />
-            </NavDropdownItem>
-            <NavDropdownItem label="Belajar Mandiri">
-              <SimpleDropdown items={belajarMandiriItems} />
             </NavDropdownItem>
             <Link
               href="/about"
-              className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors py-2"
+              className="px-2 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-100/70 dark:hover:bg-slate-800/60 transition-colors"
             >
               Tentang Kami
             </Link>
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-2 ml-auto lg:ml-0">
+          <div className="flex items-center gap-2 ml-auto lg:ml-0 shrink-0">
             <button
               onClick={toggle}
               className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
@@ -466,11 +464,11 @@ export default function Navbar() {
             className="lg:hidden overflow-hidden bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-gray-200 dark:border-slate-800/60"
           >
             <div className="max-w-7xl mx-auto px-4 py-4 divide-y divide-gray-100 dark:divide-slate-800">
-              <MobileAccordion label="Bootcamp" items={bootcampItems} />
-              <MobileMegaAccordion />
-              <MobileAccordion label="Business Solution" items={businessItems} />
+              <MobileAccordion label="Bootcamp" items={bootcampItems} onSelectItem={openCategoryPromo("/img/nav-popups/bootcamp.png")} />
+              <MobileMegaAccordion onSelectItem={openCategoryPromo("/img/nav-popups/program-kursus-unggulan.png")} />
+              <MobileAccordion label="Business Solution" items={businessItems} onSelectItem={openCategoryPromo("/img/nav-popups/business-solutions.png")} />
+              <MobileAccordion label="Digital Services" items={digitalServicesItems} onSelectItem={openCategoryPromo("/img/nav-popups/digital-services.png")} />
               <MobileAccordion label="Sertifikasi" items={sertifikasiItems} />
-              <MobileAccordion label="Belajar Mandiri" items={belajarMandiriItems} />
               <Link
                 href="/about"
                 className="block py-3 text-sm font-medium text-gray-800 dark:text-gray-200 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors"
@@ -481,6 +479,41 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {promo && (
+        <div
+          role="presentation"
+          onClick={() => setPromo(null)}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Iklan ${promo.label}`}
+            onClick={(event) => event.stopPropagation()}
+            className="relative w-[min(700px,94vw)] overflow-hidden rounded-2xl bg-white shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setPromo(null)}
+              aria-label="Tutup iklan"
+              className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-950/60 text-white backdrop-blur transition hover:bg-slate-950/80"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <Link href={promo.href} onClick={() => setPromo(null)} className="block">
+              <Image
+                src={promo.image}
+                alt={`Promosi ${promo.label} HALTEV`}
+                width={700}
+                height={500}
+                sizes="(max-width: 768px) 94vw, 700px"
+                className="block h-auto w-full"
+              />
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

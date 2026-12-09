@@ -1,21 +1,41 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ExternalLink, Code2 } from "lucide-react";
-
-const avatarUrl: Record<string, string> = {
-  "port-1": "https://randomuser.me/api/portraits/men/22.jpg",
-  "port-2": "https://randomuser.me/api/portraits/women/33.jpg",
-  "port-3": "https://randomuser.me/api/portraits/men/47.jpg",
-  "port-4": "https://randomuser.me/api/portraits/women/52.jpg",
-  "port-5": "https://randomuser.me/api/portraits/men/61.jpg",
-  "port-6": "https://randomuser.me/api/portraits/women/19.jpg",
-};
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 import { portfolios } from "@/data/portfolios";
 
+const GAP = 24; // gap-6
+
 export default function PortfolioSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateButtons = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateButtons();
+    window.addEventListener("resize", updateButtons);
+    return () => window.removeEventListener("resize", updateButtons);
+  }, [updateButtons]);
+
+  const scrollByCard = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    el.scrollBy({ left: dir * (card.offsetWidth + GAP), behavior: "smooth" });
+  };
+
+  const btn =
+    "flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-gray-600 dark:text-gray-300 shadow-sm transition-colors hover:border-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-400 disabled:opacity-40 disabled:pointer-events-none";
+
   return (
     <section className="bg-gray-50 dark:bg-slate-900/50 py-20 border-t border-gray-100 dark:border-slate-800/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -23,84 +43,59 @@ export default function PortfolioSection() {
           badge="Portofolio Alumni"
           title="Karya Nyata dari"
           highlight="Murid HALTEV"
-          subtitle="Bukan sekadar teori — lihat project yang sudah dibangun dan diluncurkan oleh alumni kami."
+          subtitle="Bukan sekadar teori — lihat project yang sudah dibangun dan dipresentasikan oleh alumni kami."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {portfolios.map((item, i) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.1 }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="group flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-600 hover:shadow-xl hover:shadow-gray-200/80 dark:hover:shadow-black/30 overflow-hidden transition-all duration-300"
-            >
-              {/* Project image */}
-              <div className="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-800">
-                <Image
-                  src={`https://picsum.photos/seed/${item.image_seed}/600/300`}
-                  alt={item.project_title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  sizes="(max-width: 768px) 100vw, 400px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                {item.live_url && (
-                  <a
-                    href={item.live_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute top-3 right-3 p-1.5 rounded-lg bg-white/20 backdrop-blur-sm text-white hover:bg-white/40 transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-
-              {/* Content */}
-              <div className="flex flex-col flex-1 p-5">
-                <p className="text-xs text-cyan-600 dark:text-cyan-400 font-medium mb-1">
-                  {item.program}
-                </p>
-                <h3 className="text-gray-900 dark:text-white font-semibold text-base leading-snug mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                  {item.project_title}
-                </h3>
-                <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-4 flex-1">
-                  {item.description}
-                </p>
-
-                {/* Tech stack */}
-                <div className="flex items-center gap-1.5 flex-wrap mb-4">
-                  <Code2 className="w-3.5 h-3.5 text-gray-400 flex-shrink-0" />
-                  {item.tech_stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-slate-800 text-gray-500 dark:text-gray-400 text-xs"
-                    >
-                      {tech}
+        <div className="relative">
+          <div
+            ref={trackRef}
+            onScroll={updateButtons}
+            className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {portfolios.map((item) => (
+              <a
+                key={item.id}
+                href={item.youtube_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Tonton final project ${item.project_title} oleh ${item.student_name} di YouTube`}
+                className="group snap-start shrink-0 basis-full sm:basis-[calc(50%-12px)] lg:basis-[calc(33.333%-16px)] flex flex-col rounded-2xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 hover:border-cyan-400/60 hover:shadow-xl hover:shadow-gray-200/80 dark:hover:shadow-black/30 overflow-hidden transition-all duration-300"
+              >
+                <div className="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  <Image
+                    src={item.image}
+                    alt={`Presentasi ${item.project_title}`}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/35 transition-colors">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red-600 text-white opacity-0 scale-90 shadow-lg transition-all group-hover:opacity-100 group-hover:scale-100">
+                      <Play className="h-6 w-6 translate-x-0.5" fill="currentColor" />
                     </span>
-                  ))}
+                  </div>
                 </div>
 
-                {/* Student */}
-                <div className="flex items-center gap-2.5 pt-4 border-t border-gray-100 dark:border-slate-800">
-                  <div className="relative w-7 h-7 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-cyan-500/20">
-                    <Image
-                      src={avatarUrl[item.id] ?? "https://randomuser.me/api/portraits/men/1.jpg"}
-                      alt={item.student_name}
-                      fill
-                      className="object-cover"
-                      sizes="28px"
-                    />
-                  </div>
-                  <span className="text-sm text-gray-600 dark:text-gray-300 font-medium">
-                    {item.student_name}
-                  </span>
+                <div className="p-5">
+                  <h3 className="text-gray-900 dark:text-white font-semibold text-lg leading-snug group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                    {item.program} - {item.project_title} - {item.student_name}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                    {item.description}
+                  </p>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-8 flex items-center justify-center gap-4">
+            <button type="button" onClick={() => scrollByCard(-1)} disabled={!canPrev} aria-label="Karya sebelumnya" className={btn}>
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button type="button" onClick={() => scrollByCard(1)} disabled={!canNext} aria-label="Karya berikutnya" className={btn}>
+              <ChevronRight className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

@@ -132,3 +132,34 @@
 html {
   scroll-behavior: smooth;
 }
+/* Marquee (promo bar & logo mitra) */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 30s) linear infinite;
+}
+.marquee-reverse { animation-direction: reverse; }
+.marquee-pause:hover .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+@keyframes promoCardsScroll {
+  to { transform: translateX(-50%); }
+}
+.promo-cards-window { overflow: hidden; }
+.promo-cards-track {
+  display: flex;
+  width: max-content;
+  animation: promoCardsScroll 34s linear infinite;
+}
+.promo-cards-group { display: flex; width: max-content; gap: 1rem; padding-right: 1rem; }
+.promo-cards-window:hover .promo-cards-track,
+.promo-cards-window:focus-within .promo-cards-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .promo-cards-track { animation: none; }
+  .promo-cards-group[aria-hidden="true"] { display: none; }
+}

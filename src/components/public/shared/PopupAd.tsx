@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { X } from "lucide-react";
 
 export default function PopupAd() {
@@ -19,7 +21,7 @@ export default function PopupAd() {
       onClick={() => setOpen(false)}
     >
       <div
-        className="relative w-[340px] max-w-[90vw] rounded-2xl overflow-hidden shadow-2xl"
+        className="relative w-[min(700px,92vw)] max-h-[92vh] rounded-2xl overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -31,29 +33,28 @@ export default function PopupAd() {
           <X size={18} />
         </button>
 
-        {/* Ad content */}
-        <div className="bg-white">
-          {/* Image area 340×256 — ganti div ini dengan <Image> dari designer */}
-          <div className="w-full h-64 bg-gradient-to-br from-blue-700 via-blue-500 to-indigo-500 flex items-center justify-center text-white/40 text-xs tracking-widest uppercase">
-            340 × 256 px
-          </div>
-
-          {/* CTA */}
-          <div className="px-6 py-5 text-center">
-            <button
-              onClick={() => setOpen(false)}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-colors text-sm tracking-wide"
-            >
-              Lihat Program →
-            </button>
-            <button
-              onClick={() => setOpen(false)}
-              className="mt-3 text-xs text-gray-400 hover:text-gray-600 transition-colors underline underline-offset-2"
-            >
-              Tidak, terima kasih
-            </button>
-          </div>
-        </div>
+        <Link
+          href="/programs?type=reguler"
+          onClick={() => setOpen(false)}
+          className="block max-h-[82vh] overflow-y-auto rounded-2xl"
+          aria-label="Lihat program kursus HALTEV"
+        >
+          <Image
+            src="/img/nav-popups/program-kursus-unggulan.png"
+            alt="Skill baru, peluang baru. Temukan kelas yang sesuai dengan tujuanmu."
+            width={700}
+            height={500}
+            sizes="(max-width: 768px) 92vw, 700px"
+            className="block h-auto w-full"
+            priority
+          />
+        </Link>
+        <button
+          onClick={() => setOpen(false)}
+          className="absolute bottom-2 right-3 z-10 rounded-full bg-slate-950/55 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur hover:bg-slate-950/75 transition-colors"
+        >
+          Tidak, terima kasih
+        </button>
       </div>
     </div>
   );

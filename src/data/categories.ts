@@ -64,6 +64,20 @@ export const categories: Category[] = [
     description: "Dasar-dasar teknologi dan pemrograman untuk pemula yang ingin memulai perjalanan digital mereka.",
     sort_order: 9,
   },
+  {
+    id: "cat-10",
+    name: "Intelligent IoT Engineering",
+    slug: "iot-engineering",
+    description: "Rancang perangkat dan sistem Internet of Things yang cerdas.",
+    sort_order: 10,
+  },
+  {
+    id: "cat-11",
+    name: "Program Lainnya",
+    slug: "program-lainnya",
+    description: "Format belajar khusus sesuai kebutuhan pribadi, sekolah, dan kampus.",
+    sort_order: 11,
+  },
 ];
 
 export function getCategoryById(id: string): Category | undefined {

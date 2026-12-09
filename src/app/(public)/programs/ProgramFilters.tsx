@@ -77,7 +77,7 @@ export default function ProgramFilters({
   };
 
   const selectClass =
-    "px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 text-sm focus:outline-none focus:border-cyan-500 transition-colors cursor-pointer";
+    "h-12 w-full min-w-0 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 px-4 text-sm font-medium text-gray-700 dark:text-gray-200 focus:outline-none focus:border-cyan-500 transition-colors cursor-pointer shadow-sm";
 
   return (
     <div className="flex flex-col gap-3">
@@ -102,9 +102,9 @@ export default function ProgramFilters({
       </div>
 
       {/* Filter dropdowns */}
-      <div className="flex flex-wrap items-center gap-3 p-4 rounded-2xl bg-gray-50 dark:bg-slate-900/60 border border-gray-200 dark:border-slate-800">
-        <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm font-medium mr-1">
-          <SlidersHorizontal className="w-4 h-4" />
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-gray-200 bg-gray-50 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900/60 sm:grid-cols-2 sm:p-4 xl:grid-cols-[110px_minmax(180px,0.9fr)_minmax(250px,1.6fr)_minmax(170px,1fr)_minmax(180px,1fr)]">
+        <div className="flex h-12 items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 text-sm font-semibold text-gray-600 dark:border-slate-700 dark:bg-slate-800/70 dark:text-gray-300">
+          <SlidersHorizontal className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
           Filter:
         </div>
 

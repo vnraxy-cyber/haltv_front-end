@@ -28,13 +28,13 @@ const navLinks = {
   ],
 };
 
-const headquarters = {
+export const headquarters = {
   name: "Headquarter",
   address: "South Quarter Dome Tower A Lt. 16, Jl. R.A. Kartini Kav. 8, Cilandak, Jakarta Selatan, DKI Jakarta 12430",
   mapsUrl: "#",
 };
 
-const offices = [
+export const offices = [
   {
     name: "Grand Galaxy",
     address: "Jl. Boulevard Raya Blok RSA, No.30, Grand Galaxy City, Bekasi Selatan, Kota Bekasi, Jawa Barat 17147",

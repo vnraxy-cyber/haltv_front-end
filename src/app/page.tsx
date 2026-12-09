@@ -2,6 +2,7 @@ import Navbar from "@/components/public/navbar/Navbar";
 import Hero from "@/components/public/hero/Hero";
 import ProgramSearch from "@/components/public/program/ProgramSearch";
 import ProgramShowcase from "@/components/public/program/ProgramShowcase";
+import PromoCards from "@/components/public/shared/PromoCards";
 import TrustedCompanies from "@/components/public/shared/TrustedCompanies";
 import WhyChooseUs from "@/components/public/shared/WhyChooseUs";
 import GallerySection from "@/components/public/shared/GallerySection";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <PromoCards />
         <ProgramSearch />
         <ProgramShowcase />
         <TrustedCompanies />
